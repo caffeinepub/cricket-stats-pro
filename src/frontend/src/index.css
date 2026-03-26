@@ -1,0 +1,110 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Bricolage+Grotesque:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark cricket analytics theme */
+    --background: 0.13 0.03 228;
+    --foreground: 0.94 0.015 210;
+
+    --card: 0.21 0.04 222;
+    --card-foreground: 0.94 0.015 210;
+
+    --popover: 0.21 0.04 222;
+    --popover-foreground: 0.94 0.015 210;
+
+    --primary: 0.72 0.17 158;
+    --primary-foreground: 0.12 0.02 228;
+
+    --secondary: 0.26 0.05 218;
+    --secondary-foreground: 0.94 0.015 210;
+
+    --muted: 0.22 0.04 220;
+    --muted-foreground: 0.68 0.025 215;
+
+    --accent: 0.72 0.17 158;
+    --accent-foreground: 0.12 0.02 228;
+
+    --destructive: 0.57 0.2 25;
+    --destructive-foreground: 0.98 0.01 0;
+
+    --border: 0.28 0.04 218;
+    --input: 0.26 0.05 218;
+    --ring: 0.72 0.17 158;
+
+    --radius: 0.5rem;
+
+    --chart-1: 0.72 0.17 158;
+    --chart-2: 0.7 0.16 200;
+    --chart-3: 0.75 0.12 60;
+    --chart-4: 0.65 0.15 280;
+    --chart-5: 0.57 0.2 25;
+
+    --sidebar: 0.17 0.035 225;
+    --sidebar-foreground: 0.94 0.015 210;
+    --sidebar-primary: 0.72 0.17 158;
+    --sidebar-primary-foreground: 0.12 0.02 228;
+    --sidebar-accent: 0.26 0.05 218;
+    --sidebar-accent-foreground: 0.94 0.015 210;
+    --sidebar-border: 0.28 0.04 218;
+    --sidebar-ring: 0.72 0.17 158;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background: linear-gradient(
+      160deg,
+      oklch(0.12 0.03 230) 0%,
+      oklch(0.16 0.04 222) 100%
+    );
+    min-height: 100vh;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-glow {
+    background: linear-gradient(
+      135deg,
+      oklch(0.72 0.17 158 / 0.15),
+      transparent
+    );
+  }
+  .card-glow {
+    box-shadow: 0 0 30px oklch(0.72 0.17 158 / 0.08), 0 4px 16px
+      rgba(0, 0, 0, 0.4);
+  }
+  .accent-glow {
+    box-shadow: 0 0 20px oklch(0.72 0.17 158 / 0.4);
+  }
+  .stat-value {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 800;
+    color: oklch(0.72 0.17 158);
+  }
+  .trophy-pulse {
+    animation: trophy-pulse 2s ease-in-out infinite;
+  }
+  @keyframes trophy-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 20px oklch(0.75 0.12 60 / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px oklch(0.75 0.12 60 / 0.6);
+    }
+  }
+}
